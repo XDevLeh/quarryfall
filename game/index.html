@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <meta name="theme-color" content="#070a12" />
+    <title>Quarryfall — a floating voxel island</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-screen="title">
+    <canvas id="view" aria-label="Quarryfall game view"></canvas>
+
+    <!-- In-game HUD ------------------------------------------------------ -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-panel">
+          <div class="stability-row">
+            <span class="label">ISLAND STABILITY</span>
+            <span id="stability-value" class="value">100%</span>
+          </div>
+          <div id="stability-bar" class="bar" data-level="ok">
+            <div id="stability-fill"></div>
+          </div>
+          <div class="chips">
+            <span class="chip"><span class="chip-label">SHARDS</span> <span id="shard-count">0 / 8</span></span>
+            <span class="chip"><span class="chip-label">GRAVITY</span> <span id="gravity-state" data-mode="up">INVERTED</span></span>
+          </div>
+          <div id="shard-pulse" class="pulse">
+            <span class="pulse-dot"></span><span id="shard-pulse-text">SHARD —</span>
+          </div>
+        </div>
+        <div id="fps" class="fps">60 fps</div>
+      </div>
+
+      <div id="crosshair" aria-hidden="true"><span class="ch-dot"></span></div>
+      <div id="target-label" class="target-label"></div>
+
+      <div id="selected-name" class="selected-name">Duskloam</div>
+      <div id="hotbar" class="hotbar"></div>
+      <div id="toast-stack" class="toast-stack"></div>
+    </div>
+
+    <!-- Title ------------------------------------------------------------ -->
+    <section id="title-screen" class="screen title-screen">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="title-wrap">
+        <p class="kicker">A floating voxel sandbox</p>
+        <h1 class="title">Quarryfall</h1>
+        <div class="rule"><span></span><i></i><span></span></div>
+        <p class="tagline">The island hangs. The sky is below. You are standing on the ceiling.</p>
+        <p class="lore">
+          Every block you break loosens the rock. Every block you set puts it back.
+          Eight Skyglass shards sleep in the stone — strike one and gravity lets go for a while.
+        </p>
+
+        <div class="controls">
+          <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>walk</span></div>
+          <div><kbd>Shift</kbd><span>sprint</span></div>
+          <div><kbd>Space</kbd><span>jump away from the rock</span></div>
+          <div><kbd>LMB</kbd><span>mine</span></div>
+          <div><kbd>RMB</kbd><span>place</span></div>
+          <div><kbd>1–8</kbd><span>block · scroll to cycle</span></div>
+          <div><kbd>Esc</kbd><span>pause</span></div>
+          <div><kbd>M</kbd><span>mute</span></div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start" class="btn primary" type="button">Enter the island</button>
+          <button id="btn-new" class="btn ghost" type="button">New island</button>
+        </div>
+        <p id="save-note" class="save-note">No save yet — a fresh island waits.</p>
+      </div>
+    </section>
+
+    <!-- Loading ---------------------------------------------------------- -->
+    <section id="loading-screen" class="screen loading-screen hidden">
+      <div class="loading-wrap">
+        <p class="kicker">Descending</p>
+        <h2 class="loading-title">Turning the island over</h2>
+        <div class="load-bar"><div id="loading-fill" class="load-fill"></div></div>
+        <p id="loading-label" class="loading-label">Sculpting the underside…</p>
+      </div>
+    </section>
+
+    <!-- Pause ------------------------------------------------------------ -->
+    <section id="pause-screen" class="screen pause-screen hidden">
+      <div class="pause-card">
+        <p class="kicker">Quarryfall</p>
+        <h2 class="pause-title">Paused</h2>
+        <p class="pause-sub">The island holds its breath.</p>
+        <div class="pause-actions">
+          <button id="btn-resume" class="btn primary" type="button">Resume</button>
+          <button id="btn-pause-new" class="btn ghost" type="button">New island</button>
+        </div>
+        <dl class="pause-controls">
+          <div><dt>Mine</dt><dd>Left click</dd></div>
+          <div><dt>Place</dt><dd>Right click</dd></div>
+          <div><dt>Hotbar</dt><dd>1–8 · scroll</dd></div>
+          <div><dt>Sprint</dt><dd>Shift</dd></div>
+          <div><dt>Jump</dt><dd>Space</dd></div>
+          <div><dt>Mute</dt><dd>M</dd></div>
+        </dl>
+        <p class="pause-note">Progress saves automatically.</p>
+      </div>
+    </section>
+
+    <!-- Error ------------------------------------------------------------ -->
+    <section id="error-screen" class="screen error-screen hidden">
+      <div class="pause-card">
+        <p class="kicker">Something let go</p>
+        <h2 class="pause-title">The island fell out of reach</h2>
+        <p id="error-message" class="error-message">WebGL2 is not available.</p>
+        <p class="pause-sub">Quarryfall needs a browser with WebGL2 enabled.</p>
+      </div>
+    </section>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

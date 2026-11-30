@@ -50,9 +50,9 @@ export class Player {
     return this.gravitySign === GRAVITY_UP;
   }
 
-  /** Break a shard: flip gravity (or refresh the timer if already flipped). */
+  /** Break a shard: fall away from the rock for a few seconds. */
   flipGravity() {
-    this.gravitySign = GRAVITY_UP === this.gravitySign ? GRAVITY_DOWN : GRAVITY_UP;
+    this.gravitySign = GRAVITY_DOWN;
     this.flipTimer = FLIP_DURATION;
   }
 

@@ -204,21 +204,21 @@ export const FOG_NEAR = 30;
 export const FOG_FAR = 116;
 
 export const SKY = {
-  zenith: [0.05, 0.06, 0.15],
-  horizon: [0.30, 0.38, 0.60],
-  abyss: [0.46, 0.86, 0.84],
-  abyssDeep: [0.07, 0.28, 0.36],
-  fog: [0.58, 0.80, 0.82],
+  zenith: [0.09, 0.12, 0.26],
+  horizon: [0.55, 0.66, 0.86],
+  abyss: [0.52, 0.90, 0.88],
+  abyssDeep: [0.09, 0.32, 0.42],
+  fog: [0.66, 0.85, 0.87],
   sun: [1.0, 0.95, 0.78],
   sunDir: [-0.38, -0.52, -0.76],
 };
 
 /** Directional face light. The sky is below the island, so -Y faces glow. */
 export const FACE_LIGHT = {
-  px: 0.76,
-  nx: 0.76,
-  py: 0.52,
-  ny: 1.0,
-  pz: 0.83,
-  nz: 0.83,
+  px: 1.08,
+  nx: 1.02,
+  py: 0.86,
+  ny: 1.34,
+  pz: 1.12,
+  nz: 1.06,
 };

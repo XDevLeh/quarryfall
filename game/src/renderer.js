@@ -64,7 +64,10 @@ out vec4 outColor;
 
 void main() {
   vec4 tex = texture(uAtlas, vUV);
-  vec3 lit = tex.rgb * vShade * uTint;
+  // Ambient lift keeps shadowed faces readable while baked face light
+  // still carries the direction of the sky below the island.
+  const float ambient = 0.34;
+  vec3 lit = tex.rgb * (vShade + ambient) * uTint;
   lit += tex.rgb * vEmis * 0.85;
 
   float dist = distance(vWorld, uCam);
