@@ -264,7 +264,9 @@ export class Renderer {
       depth: true,
       stencil: false,
       powerPreference: 'high-performance',
-      preserveDrawingBuffer: false,
+      // Keep the colour buffer readable after compositing so external
+      // screenshots and canvas snapshots do not come out black.
+      preserveDrawingBuffer: true,
     });
     if (!gl) throw new Error('WebGL2 is not available in this browser.');
     this.gl = gl;

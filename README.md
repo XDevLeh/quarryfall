@@ -8,6 +8,10 @@ gravity lets go for a few seconds.
 
 ![Quarryfall in play](shot-game.png)
 
+| Standing on the ceiling | The hangleaf field | Targeting a block |
+| --- | --- | --- |
+| ![Gameplay](shot-game2.png) | ![Hangleaf field](shot-game3.png) | ![Block highlight](shot-game4.png) |
+
 ## Running it
 
 There is no build step and no dependency install. The game is plain ES modules
@@ -39,6 +43,15 @@ Safari).
 | `M` | Mute / unmute |
 
 Pointer lock is used for mouse look. Losing the pointer lock pauses the game.
+
+### Screenshots
+
+The WebGL2 context is created with `preserveDrawingBuffer: true`, so the canvas
+still holds the last rendered frame after the browser composites it. That means
+`canvas.toDataURL()`, headless-browser captures and OS screenshots all show the
+live scene instead of a black rectangle. Once the game is running (pointer lock
+engaged, not paused), any screenshot tool will capture the island as drawn. The
+images above were captured this way from a headless Chrome session.
 
 ## What's in it
 
