@@ -1,5 +1,9 @@
 # Quarryfall
 
+[![make.fun · make-minecraft-01](https://make.fun/badge/make-minecraft-01.svg)](https://make.fun/bounty/make-minecraft-01?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+[![rank](https://make.fun/badge/make-minecraft-01/XDevLeh/quarryfall-entry/rank.svg)](https://make.fun/bounty/make-minecraft-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+[![reward](https://make.fun/badge/make-minecraft-01/XDevLeh/quarryfall-entry/reward.svg)](https://make.fun/bounty/make-minecraft-01?utm_source=github&utm_medium=readme&utm_campaign=make-minecraft-01)
+
 A floating voxel sandbox that runs entirely in the browser. The island hangs in
 open sky, gravity points the wrong way, and you stand on the ceiling of the
 rock. Every block you break loosens the island's stability; every block you set
